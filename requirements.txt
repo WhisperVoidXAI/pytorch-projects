@@ -1,0 +1,5 @@
+# PyTorch: pick the build for your hardware at https://pytorch.org/get-started/locally/
+torch>=2.4
+torchvision>=0.19
+lightning>=2.3        # project 16 only
+matplotlib>=3.8

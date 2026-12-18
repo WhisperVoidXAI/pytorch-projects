@@ -1,0 +1,28 @@
+[project]
+name = "pytorch-projects"
+version = "2.0.0"
+description = "30 hands-on PyTorch projects from linear regression to transfer learning, AMP and model deployment."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools]
+packages = ["ptlab"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["N812"]
+
+[tool.ruff.lint.per-file-ignores]
+"projects/*/main.py" = ["E402"]  # imports follow the sys.path bootstrap line
+
+[tool.ruff.lint.isort]
+known-first-party = ["ptlab"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+filterwarnings = ["ignore::UserWarning", "ignore::DeprecationWarning"]
